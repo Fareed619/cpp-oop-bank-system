@@ -171,23 +171,6 @@ public:
 
 	__declspec(property(get = GetMarkedForDeleted, put = SetMarkedForDeleted)) bool MarkedForDeleted;
 
-	// No Functions related to UI inside this obj
-	//void Print() {
-	//	cout << "Client Card " << endl;
-	//	cout << "-------------------------------------------";
-	//	cout << "\nFirst Name     : " << FirstName << endl;
-	//	cout << "Last Name      : " << LastName << endl;
-	//	cout << "Full Name      : " << FullName() << endl;
-	//	cout << "Phone Number   : " << PhoneNumber << endl;
-	//	cout << "Email          : " << Email << endl;
-	//	cout << "Account Number : " << _AccountNumber << endl;
-	//	cout << "Pin Code       : " << _PinCode << endl;
-	//	cout << "Balance        : " << _AccountBalance << endl;
-
-	//	cout << "-------------------------------------------\n\n";
-
-	//}
-
 
 
 	static clsBankClient Find(string AccountNumber) {
@@ -265,6 +248,16 @@ public:
 
 		}
 
+	}
+
+	void Deposite(double Amount) {
+		_AccountBalance += Amount;
+		Save();
+	}
+
+	void Withdraw(double Amount) {
+		_AccountBalance -= Amount;
+		Save();
 	}
 
 	static clsBankClient GetAddNewClientObject(string AccountNumber) {

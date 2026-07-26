@@ -1,0 +1,95 @@
+#pragma once
+#include "clsScreen.h";
+#include "clsUtil.h";
+#include "clsInputValidate.h";
+#include "clsMainScreen.h";
+#include "clsDepositeScreen.h";
+#include "clsWithdrawScreen.h";
+#include "clsTotalBalancesScreen.h";
+
+class clsTransactionsScreen : protected clsScreen {
+
+private:
+	enum enTransactionOptions { eDeposite = 1, eWithdraw = 2, eTotalBalances = 3, eMainMenu = 4 };
+
+	static short _ReadTransactionOption() {
+
+		short Option = 1;
+		cout << "\t\t\tPlease choose what do you want to do ? [1] to [4] :  ";
+		Option = clsInputValidate::ReadShortNumberBetween(1, 4, "\t\t\tNumber is not Valid, Please Enter a number between [1] to [4] : ");
+
+		return Option;
+	}
+
+	static void _ShowDepositeScreen() {
+		//cout << "Deposite screen will be here soon...." << endl;
+		clsDepositeScreen::ShowDepositeScreen();
+	}
+
+	static void _ShowWithdrawScreen() {
+		//cout << "WithDraw screen will be here soon...." << endl;
+		clsWithdrawScreen::ShowWithdrawScreen();
+	}
+
+	static void _ShowTotalBalancesScreen() {
+		//cout << "WithDraw screen will be here soon...." << endl;
+		clsTotalBalancesScreen::ShowTotalBalancesScreen();
+	}
+
+	static void _GoBackToTransactionMenu() {
+		cout << "\nPress any key to go back to the transaction menu screen " << endl;
+		system("pause>0");
+		ShowTransactionsMenuScreen();
+
+	}
+
+	static void _PerformTransactionOption(enTransactionOptions Option) {
+
+		switch (Option) {
+
+		case enTransactionOptions::eDeposite:
+			system("cls");
+			_ShowDepositeScreen();
+			_GoBackToTransactionMenu();
+			break;
+
+		case enTransactionOptions::eWithdraw:
+			system("cls");
+			_ShowWithdrawScreen();
+			_GoBackToTransactionMenu();
+			break;
+
+		case enTransactionOptions::eTotalBalances:
+			system("cls");
+			_ShowTotalBalancesScreen();
+			_GoBackToTransactionMenu();
+			break;
+
+		case enTransactionOptions::eMainMenu:
+			//clsMainScreen::ShowMainScreen();
+			break;
+
+		}
+	}
+
+public:
+
+	static void ShowTransactionsMenuScreen() {
+
+		system("cls");
+		
+		_DrawScreenHeader("\t\tTransactions Screen");
+
+		cout << "\t\t\t ==================================================\n";
+		cout << "\t\t\t                  Transactions Menu                \n";
+		cout << "\t\t\t ==================================================\n";
+		cout << "\t\t\t   [1] Deposite.                 \n";
+		cout << "\t\t\t   [2] Withdraw.                 \n";
+		cout << "\t\t\t   [3] Total Balances.            \n";
+		cout << "\t\t\t   [4] Main Menu.            \n";
+		cout << "\t\t\t ==================================================\n";
+
+		_PerformTransactionOption((enTransactionOptions)_ReadTransactionOption());
+	}
+};
+

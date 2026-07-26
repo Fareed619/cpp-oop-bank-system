@@ -6,6 +6,7 @@
 #include "clsDeleteClientScreen.h";
 #include "clsUpdateClientScreen.h";
 #include "clsFindClientScreen.h";
+#include "clsTransactionsScreen.h";
 
 class clsMainScreen : protected clsScreen {
 
@@ -51,13 +52,14 @@ private:
 
     }
 
-    static void _ShowTransactionsMenue()
+    static void _ShowTransactionsMenu()
     {
-        cout << "\nTransactions Menue Will be here...\n";
+        //cout << "\nTransactions Menue Will be here...\n";
+        clsTransactionsScreen::ShowTransactionsMenuScreen();
 
     }
 
-    static void _ShowManageUsersMenue()
+    static void _ShowManageUsersMenu()
     {
         cout << "\nUsers Menue Will be here...\n";
 
@@ -106,12 +108,13 @@ private:
 
         case enMainMenuOptions::eShowTransactionsMenue:
             system("cls");
-            _ShowTransactionsMenue();
+            _ShowTransactionsMenu();
+            _GoBackToMainMenu();
             break;
 
         case enMainMenuOptions::eManageUsers:
             system("cls");
-            _ShowManageUsersMenue();
+            _ShowManageUsersMenu();
             break;
 
         case enMainMenuOptions::eExit:
@@ -136,7 +139,7 @@ public:
 	static void ShowMainScreen() {
 		system("cls");
 
-		_DrawScreenHeader("Main Screen");
+		_DrawScreenHeader("\t\t Main Menu Screen");
 
 		cout << "\t\t\t ==================================================\n";
 		cout << "\t\t\t                     Main Menu                  \n";
