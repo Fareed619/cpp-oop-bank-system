@@ -78,7 +78,7 @@ public:
 
 		system("cls");
 		
-		_DrawScreenHeader("\t\tTransactions Screen");
+		_DrawScreenHeader("\t\t Transactions Screen");
 
 		cout << "\t\t\t ==================================================\n";
 		cout << "\t\t\t                  Transactions Menu                \n";

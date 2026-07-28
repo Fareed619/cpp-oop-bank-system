@@ -28,9 +28,9 @@ public:
     static void ShowClientsList() {
         vector <clsBankClient> vClients = clsBankClient::GetClientsList();
 
-        string SubTitle = "(" + to_string(vClients.size()) + ") Clients.";
+        string SubTitle = "\t\t  (" + to_string(vClients.size()) + ") Clients.";
 
-        _DrawScreenHeader("Clients List", SubTitle);
+        _DrawScreenHeader("\t\t  Clients List", SubTitle);
 
 
         cout << "\t---------------------------------------------------------------------------------------------------------\n";

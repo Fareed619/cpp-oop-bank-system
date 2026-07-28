@@ -28,7 +28,7 @@ public:
 	static void ShowDeleteClientScreen() {
 
 
-		_DrawScreenHeader("Delete Client");
+		_DrawScreenHeader("\t\t Delete Client");
 
 		// 1 -Get  account number & check existence
 		string AccountNumber = "";

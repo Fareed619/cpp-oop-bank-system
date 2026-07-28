@@ -45,7 +45,7 @@ class clsUpdateClientScreen: protected clsScreen {
 
 public:
 	static  void ShowUpdateClientScreen() {
-		_DrawScreenHeader("Update Client");
+		_DrawScreenHeader("\t\t Update Client");
 
 		//  1 - Ask user to enter account number
 		string AccountNumber = "";

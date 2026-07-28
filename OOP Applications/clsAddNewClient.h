@@ -50,7 +50,7 @@ public:
 	static void AddNewClient() {
 
 
-		_DrawScreenHeader("Add New Client");
+		_DrawScreenHeader("\t\t Add New Client");
 
 		// 1 - Read The client Info
 

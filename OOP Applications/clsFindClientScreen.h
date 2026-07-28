@@ -25,6 +25,8 @@ class clsFindClientScreen : protected clsScreen {
 public:
 	static void ShowFindClientScreen() {
 
+		_DrawScreenHeader("\t\t Find Client Screen");
+
 		string AccountNumber = "";
 
 		cout << "Please Enter Account Number : " ;

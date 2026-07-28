@@ -5,13 +5,14 @@
 #include "clsInputValidate.h";
 #include "clsBankClient.h";
 #include "clsMainScreen.h";
+#include "clsLoginScreen.h"
 
 using namespace std;
 
 
 int main() {
 
-	clsMainScreen::ShowMainScreen();
+	clsLoginScreen::ShowLoginScreen();
 
 	return 0;
 }
