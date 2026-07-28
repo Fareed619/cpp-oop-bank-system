@@ -7,6 +7,7 @@
 #include "clsUpdateClientScreen.h";
 #include "clsFindClientScreen.h";
 #include "clsTransactionsScreen.h";
+#include "clsManageUsersScreen.h";
 
 class clsMainScreen : protected clsScreen {
 
@@ -61,7 +62,8 @@ private:
 
     static void _ShowManageUsersMenu()
     {
-        cout << "\nUsers Menue Will be here...\n";
+        //cout << "\nUsers Menue Will be here...\n";
+        clsManageUsersScreen::ShowManageUsersScreen();
 
     }
 
@@ -115,6 +117,7 @@ private:
         case enMainMenuOptions::eManageUsers:
             system("cls");
             _ShowManageUsersMenu();
+            _GoBackToMainMenu();
             break;
 
         case enMainMenuOptions::eExit:
