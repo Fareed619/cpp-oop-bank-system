@@ -177,8 +177,23 @@ public:
 
 	enum enPermissions {
 		pAll = -1, pShowAllClients = 1, pAddNewClient = 2, pDeleteClient = 4, pUpdateClient = 8, pFindClient = 16,
-		pTransactions = 32, pManageUsers = 64 };
+		pTransactions = 32, pManageUsers = 64 
+	};
 
+	bool CheckPermissions(enPermissions Permission) {
+
+		if (Permission == enPermissions::pAll) {
+			return true;
+		}
+
+		if ((this->Permissions & Permission) == Permission) {
+			return true;
+		}
+		else {
+			return false;
+		}
+
+	}
 
 	bool IsEmpty() {
 		return (_Mode == enMode::EmptyMode);

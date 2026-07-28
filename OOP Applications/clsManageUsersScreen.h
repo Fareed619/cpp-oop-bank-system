@@ -99,6 +99,11 @@ class clsManageUsersScreen : protected clsScreen {
 public:
 	static void ShowManageUsersScreen() {
         system("cls");
+
+        if (!_CheckAccessRights(clsUser::enPermissions::pManageUsers)) {
+            return;
+        }
+
 		_DrawScreenHeader("\t\t Manage Users Screen");
 
 		cout << "\t\t\t ==================================================\n";

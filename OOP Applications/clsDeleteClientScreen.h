@@ -2,6 +2,7 @@
 #include "clsScreen.h";
 #include "clsInputValidate.h";
 #include "clsBankClient.h";
+#include "clsUser.h";
 
 
 
@@ -27,6 +28,9 @@ public:
 
 	static void ShowDeleteClientScreen() {
 
+		if (!_CheckAccessRights(clsUser::enPermissions::pDeleteClient)) {
+			return;
+		}
 
 		_DrawScreenHeader("\t\t Delete Client");
 

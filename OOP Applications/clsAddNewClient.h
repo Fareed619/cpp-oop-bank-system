@@ -2,6 +2,7 @@
 #include "clsScreen.h";
 #include "clsBankClient.h";
 #include "clsInputValidate.h";
+#include "clsUser.h";
 
 
 
@@ -49,6 +50,9 @@ public:
 
 	static void AddNewClient() {
 
+		if (!_CheckAccessRights(clsUser::enPermissions::pAddNewClient)) {
+			return;
+		}
 
 		_DrawScreenHeader("\t\t Add New Client");
 

@@ -6,6 +6,7 @@
 #include "clsDepositeScreen.h";
 #include "clsWithdrawScreen.h";
 #include "clsTotalBalancesScreen.h";
+#include "clsUser.h";
 
 class clsTransactionsScreen : protected clsScreen {
 
@@ -77,6 +78,10 @@ public:
 	static void ShowTransactionsMenuScreen() {
 
 		system("cls");
+
+		if (!_CheckAccessRights(clsUser::enPermissions::pTransactions)) {
+			return;
+		}
 		
 		_DrawScreenHeader("\t\t Transactions Screen");
 

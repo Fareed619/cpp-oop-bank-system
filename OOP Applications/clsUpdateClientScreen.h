@@ -2,6 +2,8 @@
 #include "clsScreen.h";
 #include "clsBankClient.h";
 #include "clsInputValidate.h";
+#include "clsUser.h";
+
 
 class clsUpdateClientScreen: protected clsScreen {
 
@@ -45,6 +47,11 @@ class clsUpdateClientScreen: protected clsScreen {
 
 public:
 	static  void ShowUpdateClientScreen() {
+
+		if (!_CheckAccessRights(clsUser::enPermissions::pUpdateClient)) {
+			return;
+		}
+
 		_DrawScreenHeader("\t\t Update Client");
 
 		//  1 - Ask user to enter account number

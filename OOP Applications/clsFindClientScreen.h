@@ -2,7 +2,7 @@
 #include "clsScreen.h";
 #include "clsBankClient.h";
 #include "clsInputValidate.h";
-
+#include "clsUser.h";
 
 class clsFindClientScreen : protected clsScreen {
 
@@ -24,6 +24,10 @@ class clsFindClientScreen : protected clsScreen {
 
 public:
 	static void ShowFindClientScreen() {
+
+		if (!_CheckAccessRights(clsUser::enPermissions::pFindClient)) {
+			return;
+		}
 
 		_DrawScreenHeader("\t\t Find Client Screen");
 

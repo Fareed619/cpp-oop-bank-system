@@ -4,6 +4,8 @@
 #include <string>
 #include "clsBankClient.h";
 #include "clsScreen.h";
+#include "Global.h";
+#include "clsUser.h";
 
 using namespace std;
 
@@ -26,6 +28,11 @@ private:
 public:
 
     static void ShowClientsList() {
+
+        if (!_CheckAccessRights(clsUser::enPermissions::pShowAllClients)) {
+            return;
+        }
+
         vector <clsBankClient> vClients = clsBankClient::GetClientsList();
 
         string SubTitle = "\t\t  (" + to_string(vClients.size()) + ") Clients.";
