@@ -6,20 +6,29 @@
 
 class clsLoginScreen: protected clsScreen {
 
-	static void _Login() {
+	static bool _Login() {
+
 		bool LoginFailed = false;
 		string Username, Password;
+		short LoginTrials = 0;
 
 		do {
 
 			if (LoginFailed) {
+				LoginTrials++;
 				cout << "\nInvalid Username/Password" << endl;
+				cout << "You have " << (3 - LoginTrials) << " Trials to login." << endl;
 			}
+
+			if (LoginTrials == 3) {
+				cout << "\n\nYou are Locked after 3 faild Trials" << endl;
+				return false;
+			};
 
 			cout << "\nPlease Enter Username ? ";
 			cin >> Username;
 
-			cout << "\nPlease Enter Password ? ";
+			cout << "Please Enter Password ? ";
 			cin >> Password;
 
 			CurrentUser = clsUser::Find(Username, Password);
@@ -28,14 +37,15 @@ class clsLoginScreen: protected clsScreen {
 		} while (LoginFailed);
 
 		clsMainScreen::ShowMainScreen();
+		return true;
 	}
 
 public:
 
-	static void ShowLoginScreen() {
+	static bool ShowLoginScreen() {
 		system("cls");
 		_DrawScreenHeader("\t\t   Login Screen");
-		_Login();
+		return _Login();
 	}
 };
 

@@ -3,6 +3,7 @@
 #include <iostream>
 #include "clsUser.h"
 #include "Global.h";
+#include "clsDate.h";
 
 using namespace std;
 
@@ -10,6 +11,10 @@ using namespace std;
 class clsScreen
 {
 
+	static void DrawDateAndCurrentUser() {
+		cout << "\t\t\t\tUser: " << CurrentUser.Username << endl;
+		cout << "\t\t\t\tDate: " << clsDate::DateToString(clsDate()) << "\n" << endl;
+	}
 
 protected:
 	static void _DrawScreenHeader(string Title, string SubTitle = "") {
@@ -19,6 +24,8 @@ protected:
 			cout << "\t\t           " << SubTitle << endl;
 		}
 		cout << "\t\t\t\t----------------------------------\n\n";
+
+		DrawDateAndCurrentUser();
 
 	}
 
