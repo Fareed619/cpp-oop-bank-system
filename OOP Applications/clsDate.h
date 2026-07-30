@@ -106,6 +106,23 @@ public:
 		return clsDate(Day, Month, Year);
 	}
 
+	static string GetCurrentTime() {
+		time_t t = time(0);
+		tm* now = localtime(&t);
+
+		string CurrentTime = "";
+
+		CurrentTime += to_string(now->tm_hour) + ":";
+		CurrentTime += to_string(now->tm_min) + ":";
+		CurrentTime += to_string(now->tm_sec);
+
+		return CurrentTime;
+	}
+
+	static string GetCurrentDateAndTime() {
+		return DateToString(GetSystemDate()) + " - " + GetCurrentTime();
+	}
+
 	static	bool IsValidDate(clsDate Date)
 	{
 

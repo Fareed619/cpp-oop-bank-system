@@ -62,6 +62,10 @@ class clsUpdateUserScreen : protected clsScreen {
 		cin >> Choice;
 		if (tolower(Choice) == 'y') Permissions += clsUser::enPermissions::pManageUsers;
 
+		cout << "\nShow Login Register [Y/N] ? ";
+		cin >> Choice;
+		if (tolower(Choice) == 'y') Permissions += clsUser::enPermissions::pRegisterLogin;
+
 		return Permissions;
 	}
 

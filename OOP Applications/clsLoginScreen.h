@@ -36,6 +36,9 @@ class clsLoginScreen: protected clsScreen {
 
 		} while (LoginFailed);
 
+		// Login Here becomes Sueccessful
+		CurrentUser.RegisterLogin();
+			
 		clsMainScreen::ShowMainScreen();
 		return true;
 	}

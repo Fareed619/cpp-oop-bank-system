@@ -12,6 +12,7 @@ class clsUser : public clsPerson {
 private:
 	enum enMode { EmptyMode = 0, UpdateMode = 1, AddNewMode = 2};
 
+
 	enMode _Mode;
 	string _Username;
 	string _Password;
@@ -127,6 +128,55 @@ private:
 		_AddClientObjectLineToFile("Users.txt", _ConvertUserObjectToLine(*this));
 	}
 
+	string _PrapareLoginDataLine(string Seperator = "#//#") {
+		string Line = "";
+
+		Line += clsDate::GetCurrentDateAndTime() + Seperator;
+		Line += Username + Seperator;
+		Line += Password + Seperator;
+		Line += to_string(Permissions);
+
+		return Line;
+	}
+
+	struct stRegisterLogin;
+
+	static stRegisterLogin _ConvertLineToLoginData(string Line, string Seperator = "#//#") {
+		stRegisterLogin LoginData;
+
+		vector <string> vData = clsString::Split(Line, Seperator);
+
+		LoginData.DateAndTime = vData[0];
+		LoginData.Username = vData[1];
+		LoginData.Password = vData[2];
+		LoginData.Permissions = stoi(vData[3]);
+
+		return LoginData;
+
+	}
+
+	static vector <stRegisterLogin> _LoadRegisterLoginDataFromFile() {
+		vector<stRegisterLogin> vRegisterLogin;
+
+		fstream File;
+
+		File.open("LoginRegister.txt", ios::in);
+
+		if (File.is_open()) {
+			string Line = "";
+
+			while (getline(File, Line)) {
+				vRegisterLogin.push_back(_ConvertLineToLoginData(Line));
+			}
+
+			File.close();
+
+		}
+
+		return vRegisterLogin;
+
+	}
+
 
 public:
 	clsUser(enMode Mode, string FirstName, string LastName,  string Email, string PhoneNumber, string Username, string Password, int Permissions)
@@ -137,6 +187,7 @@ public:
 		_Password = Password;
 		_Permissions = Permissions;
 	}
+
 
 	void SetUsername(string Username) {
 		_Username = Username;
@@ -177,7 +228,7 @@ public:
 
 	enum enPermissions {
 		pAll = -1, pShowAllClients = 1, pAddNewClient = 2, pDeleteClient = 4, pUpdateClient = 8, pFindClient = 16,
-		pTransactions = 32, pManageUsers = 64 
+		pTransactions = 32, pManageUsers = 64, pRegisterLogin = 128
 	};
 
 	bool CheckPermissions(enPermissions Permission) {
@@ -308,6 +359,33 @@ public:
 		return _LoadUserDataFromFile("Users.txt");
 	}
 
+	static struct stRegisterLogin {
+		string DateAndTime;
+		string Username;
+		string Password;
+		int Permissions;
+	};
+
+	void RegisterLogin() {
+
+		string LoginData = _PrapareLoginDataLine();
+
+		fstream File;
+
+		File.open("LoginRegister.txt", ios::out | ios::app);
+
+		if (File.is_open()) {
+			File << LoginData << endl;
+
+			File.close();
+		}
+
+	}
+
+	static vector <stRegisterLogin> GetRegisterLoginList() {
+		
+		return _LoadRegisterLoginDataFromFile();
+	}
 
 
 };

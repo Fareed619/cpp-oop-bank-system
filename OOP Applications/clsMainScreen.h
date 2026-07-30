@@ -8,6 +8,7 @@
 #include "clsFindClientScreen.h";
 #include "clsTransactionsScreen.h";
 #include "clsManageUsersScreen.h";
+#include "clsRegisterLoginScreen.h";
 #include "Global.h";
 #include "clsUser.h";
 
@@ -15,7 +16,7 @@ class clsMainScreen : protected clsScreen {
 
 private:
 
-	enum enMainMenuOptions { eListClients = 1, eAddNewClient = 2, eDeleteClient = 3, eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6, eManageUsers = 7, eExit = 8};
+	enum enMainMenuOptions { eListClients = 1, eAddNewClient = 2, eDeleteClient = 3, eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6, eManageUsers = 7, eRegisterLogin = 8, eExit = 9};
 
 	static void _GoBackToMainMenu() {
 		cout << "Please Press any key to go back to the main screen" << endl;
@@ -69,6 +70,10 @@ private:
 
     }
 
+    static void _ShowRegisterLoginScreen() {
+        clsRegisterLoginScreen::ShowRegisterLoginScreen();
+    }
+
     static void _Logout() {
         CurrentUser = clsUser::Find("", "");
     }
@@ -120,6 +125,12 @@ private:
             _GoBackToMainMenu();
             break;
 
+        case enMainMenuOptions::eRegisterLogin:
+            system("cls");
+            _ShowRegisterLoginScreen();
+            _GoBackToMainMenu();
+            break;
+
         case enMainMenuOptions::eExit:
             system("cls");
             _Logout();
@@ -131,8 +142,8 @@ private:
 
 	static short _ReadMainMenuOption() {
 		short Option = 1;
-		cout << "\t\t\t Please choose a number between [1] to [8] : " << endl;
-		Option = clsInputValidate::ReadShortNumberBetween(1, 8, "\t\t\t Please Enter a number between 1 to 8");
+		cout << "\t\t\t Please choose a number between [1] to [9] : " << endl;
+		Option = clsInputValidate::ReadShortNumberBetween(1, 9, "\t\t\t Please Enter a number between 1 to 9");
 		return Option;
 	}
 
@@ -153,7 +164,8 @@ public:
 		cout << "\t\t\t   [5] Find Client.                 \n";
 		cout << "\t\t\t   [6] Transactions.                 \n";
 		cout << "\t\t\t   [7] Manage Users.                 \n";
-		cout << "\t\t\t   [8] Logout.                 \n";
+		cout << "\t\t\t   [8] Show Register Login.                 \n";
+		cout << "\t\t\t   [9] Logout.                 \n";
 		cout << "\t\t\t ==================================================\n";
 
 		_PerformMainMenuOption((enMainMenuOptions)_ReadMainMenuOption());
