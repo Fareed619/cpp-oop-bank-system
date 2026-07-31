@@ -4,6 +4,8 @@
 #include <string>
 #include "clsPerson.h";
 #include "clsString.h";
+#include "clsDate.h";
+#include "Global.h";
 
 using namespace std;
 
@@ -125,6 +127,95 @@ private:
 		_AddClientObjectLineToFile("Clients.txt", _ConvertClientObjectToLine(*this));
 	}
 
+	struct stTransferLogData;
+
+	static string _ConvertTrasferRecordToLine(stTransferLogData Record, string Seperator = "#//#") {
+		string Line = "";
+
+		Line += Record.DateAndTime + Seperator;
+		Line += Record.SenderAccountNumber + Seperator;
+		Line += Record.RecipientAccountNumber + Seperator;
+		Line += to_string(Record.TransferredBalance) + Seperator;
+		Line += to_string(Record.SenderNewBalance) + Seperator;
+		Line += to_string(Record.RecipientNewBalance) + Seperator;
+		Line += Record.Username;
+
+		return Line;
+
+
+	}
+
+	static stTransferLogData _ConvertLineToTransferRecord(string Line, string Seperator = "#//#") {
+
+		stTransferLogData LogData;
+
+		vector <string> vData = clsString::Split(Line, Seperator);
+
+		LogData.DateAndTime = vData[0];
+		LogData.SenderAccountNumber = vData[1];
+		LogData.RecipientAccountNumber = vData[2];
+		LogData.TransferredBalance = stod(vData[3]);
+		LogData.SenderNewBalance = stod(vData[4]);
+		LogData.RecipientNewBalance = stod(vData[5]);
+		LogData.Username = vData[6];
+
+		return LogData;
+
+	}
+
+	void _AddNewTransferLogRecordToFile(stTransferLogData LogRecord) {
+
+		fstream MyFile;
+
+		MyFile.open("TransferLog.txt", ios::out | ios::app);
+
+		if (MyFile.is_open()) {
+
+			MyFile << _ConvertTrasferRecordToLine(LogRecord) << endl;
+
+			MyFile.close();
+		}
+
+	}
+
+	static vector <stTransferLogData> _LoadTransferLogRecordsFromFile() {
+
+		vector <stTransferLogData> vTransferLogRecords;
+
+		fstream MyFile;
+
+		MyFile.open("TransferLog.txt", ios::in);
+
+		if (MyFile.is_open()) {
+			string Line = "";
+
+			while (getline(MyFile, Line)) {
+
+				vTransferLogRecords.push_back(_ConvertLineToTransferRecord(Line));
+			}
+
+			MyFile.close();
+		}
+
+		return vTransferLogRecords;
+	} 
+
+	stTransferLogData _PraperTransferLogRecord(clsBankClient RecipientClient, double TransferredBalance) {
+		stTransferLogData TransferLog;
+
+		TransferLog.DateAndTime = clsDate::GetCurrentDateAndTime();
+		TransferLog.SenderAccountNumber = AccountNumber();
+		TransferLog.RecipientAccountNumber = RecipientClient.AccountNumber();
+		TransferLog.TransferredBalance = TransferredBalance;
+		TransferLog.SenderNewBalance = AccountBalance;
+		TransferLog.RecipientNewBalance = RecipientClient.AccountBalance;
+		TransferLog.Username = CurrentUser.Username;
+
+		return TransferLog;
+
+	}
+
+
 public:
 	
 	clsBankClient(enMode Mode, string FirstName, string LastName, string Email, string PhoneNumber, string AccountNumber, string PinCode, double AccountBalance)
@@ -139,6 +230,17 @@ public:
 	bool IsEmpty() {
 		return (_Mode == enMode::EmptyMode);
 	}
+
+	struct stTransferLogData {
+		string DateAndTime;
+		string SenderAccountNumber;
+		string RecipientAccountNumber;
+		double TransferredBalance = 0;
+		double SenderNewBalance = 0;
+		double RecipientNewBalance = 0;
+		string Username;
+	};
+
 
 	// Read Only
 	string AccountNumber() {
@@ -170,7 +272,6 @@ public:
 	}
 
 	__declspec(property(get = GetMarkedForDeleted, put = SetMarkedForDeleted)) bool MarkedForDeleted;
-
 
 
 	static clsBankClient Find(string AccountNumber) {
@@ -268,6 +369,8 @@ public:
 		else {
 			Withdraw(Amount);
 			RecipientClient.Deposite(Amount);
+
+			_AddNewTransferLogRecordToFile(_PraperTransferLogRecord(RecipientClient, Amount));
 			return true;
 		}
 
@@ -318,7 +421,9 @@ public:
 
 	}
 
-
+	static vector <stTransferLogData> GetAllTransferLogRecords() {
+		return _LoadTransferLogRecordsFromFile();
+	}
 };
 
 

@@ -7,18 +7,19 @@
 #include "clsWithdrawScreen.h";
 #include "clsTotalBalancesScreen.h";
 #include "clsTransferScreen.h";
+#include "clsTransferLogScreen.h";
 #include "clsUser.h";
 
 class clsTransactionsScreen : protected clsScreen {
 
 private:
-	enum enTransactionOptions { eDeposite = 1, eWithdraw = 2, eTotalBalances = 3,eTransfer = 4, eMainMenu = 5};
+	enum enTransactionOptions { eDeposite = 1, eWithdraw = 2, eTotalBalances = 3,eTransfer = 4, eTransferLog = 5, eMainMenu = 6};
 
 	static short _ReadTransactionOption() {
 
 		short Option = 1;
-		cout << "\t\t\tPlease choose what do you want to do ? [1] to [5] :  ";
-		Option = clsInputValidate::ReadShortNumberBetween(1, 5, "\t\t\tNumber is not Valid, Please Enter a number between [1] to [5] : ");
+		cout << "\t\t\tPlease choose what do you want to do ? [1] to [6] :  ";
+		Option = clsInputValidate::ReadShortNumberBetween(1, 6, "\t\t\tNumber is not Valid, Please Enter a number between [1] to [6] : ");
 
 		return Option;
 	}
@@ -40,6 +41,10 @@ private:
 
 	static void _ShowTransferScreen() {
 		clsTransferScreen::ShowTransferScreen();
+	}
+
+	static void _ShowTransferLogScreen() {
+		clsTransferLogScreen::ShowTransferLogScreen();
 	}
 
 	static void _GoBackToTransactionMenu() {
@@ -65,20 +70,25 @@ private:
 			_GoBackToTransactionMenu();
 			break;
 
-		case enTransactionOptions::eTransfer:
-			system("cls");
-			_ShowTransferScreen();
-			_GoBackToTransactionMenu();
-			break;
-
 		case enTransactionOptions::eTotalBalances:
 			system("cls");
 			_ShowTotalBalancesScreen();
 			_GoBackToTransactionMenu();
 			break;
 
+		case enTransactionOptions::eTransfer:
+			system("cls");
+			_ShowTransferScreen();
+			_GoBackToTransactionMenu();
+			break;
+
+		case enTransactionOptions::eTransferLog:
+			system("cls");
+			_ShowTransferLogScreen();
+			_GoBackToTransactionMenu();
+			break;
+
 		case enTransactionOptions::eMainMenu:
-			//clsMainScreen::ShowMainScreen();
 			break;
 
 		}
@@ -103,7 +113,8 @@ public:
 		cout << "\t\t\t   [2] Withdraw.                 \n";
 		cout << "\t\t\t   [3] Total Balances.            \n";
 		cout << "\t\t\t   [4] Transfer.            \n";
-		cout << "\t\t\t   [5] Main Menu.            \n";
+		cout << "\t\t\t   [5] Transfer Log.            \n";
+		cout << "\t\t\t   [6] Main Menu.            \n";
 		cout << "\t\t\t ==================================================\n";
 
 		_PerformTransactionOption((enTransactionOptions)_ReadTransactionOption());
