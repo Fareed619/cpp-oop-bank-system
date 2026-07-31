@@ -260,6 +260,19 @@ public:
 		Save();
 	}
 
+	bool Transfer(double Amount, clsBankClient& RecipientClient) {
+
+		if (Amount > AccountBalance) {
+			return false;
+		}
+		else {
+			Withdraw(Amount);
+			RecipientClient.Deposite(Amount);
+			return true;
+		}
+
+	}
+
 	static clsBankClient GetAddNewClientObject(string AccountNumber) {
 
 		clsBankClient Client(enMode::AddNewMode, "", "", "", "", AccountNumber, "", 0);

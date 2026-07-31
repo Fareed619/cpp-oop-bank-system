@@ -6,18 +6,19 @@
 #include "clsDepositeScreen.h";
 #include "clsWithdrawScreen.h";
 #include "clsTotalBalancesScreen.h";
+#include "clsTransferScreen.h";
 #include "clsUser.h";
 
 class clsTransactionsScreen : protected clsScreen {
 
 private:
-	enum enTransactionOptions { eDeposite = 1, eWithdraw = 2, eTotalBalances = 3, eMainMenu = 4 };
+	enum enTransactionOptions { eDeposite = 1, eWithdraw = 2, eTotalBalances = 3,eTransfer = 4, eMainMenu = 5};
 
 	static short _ReadTransactionOption() {
 
 		short Option = 1;
-		cout << "\t\t\tPlease choose what do you want to do ? [1] to [4] :  ";
-		Option = clsInputValidate::ReadShortNumberBetween(1, 4, "\t\t\tNumber is not Valid, Please Enter a number between [1] to [4] : ");
+		cout << "\t\t\tPlease choose what do you want to do ? [1] to [5] :  ";
+		Option = clsInputValidate::ReadShortNumberBetween(1, 5, "\t\t\tNumber is not Valid, Please Enter a number between [1] to [5] : ");
 
 		return Option;
 	}
@@ -35,6 +36,10 @@ private:
 	static void _ShowTotalBalancesScreen() {
 		//cout << "WithDraw screen will be here soon...." << endl;
 		clsTotalBalancesScreen::ShowTotalBalancesScreen();
+	}
+
+	static void _ShowTransferScreen() {
+		clsTransferScreen::ShowTransferScreen();
 	}
 
 	static void _GoBackToTransactionMenu() {
@@ -57,6 +62,12 @@ private:
 		case enTransactionOptions::eWithdraw:
 			system("cls");
 			_ShowWithdrawScreen();
+			_GoBackToTransactionMenu();
+			break;
+
+		case enTransactionOptions::eTransfer:
+			system("cls");
+			_ShowTransferScreen();
 			_GoBackToTransactionMenu();
 			break;
 
@@ -91,7 +102,8 @@ public:
 		cout << "\t\t\t   [1] Deposite.                 \n";
 		cout << "\t\t\t   [2] Withdraw.                 \n";
 		cout << "\t\t\t   [3] Total Balances.            \n";
-		cout << "\t\t\t   [4] Main Menu.            \n";
+		cout << "\t\t\t   [4] Transfer.            \n";
+		cout << "\t\t\t   [5] Main Menu.            \n";
 		cout << "\t\t\t ==================================================\n";
 
 		_PerformTransactionOption((enTransactionOptions)_ReadTransactionOption());
