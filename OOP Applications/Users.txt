@@ -1,9 +1,3 @@
-Aldi#//#Brother#//#Aldi88@gmail.com#//#+49 882 883#//#User1#//#1234#//#98
-Jamil#//#Adli#//#Jamil@gmail.com#//#23123123#//#User2#//#1234#//#-1
-Lina#//#Loay#//#Lina@gmail.com#//#1234#//#User3#//#125#//#-1
-Mazem#//#Kareem#//#Mazin@gmail.com#//#898234#//#User4#//#1234#//#-1
-Alia#//#Ali#//#M@gmail.com#//#09388322#//#User6#//#4323#//#-1
-Fareed#//#Deeb#//#Fareed#353@gmail.com#//#+9839 98388#//#User7#//#12345#//#81
-Lolo#//#Dodo#//#lolo434@gmail.com#//#+49 9449 994#//#User9#//#1234#//#112
-lsjf#//#sljfl#//#sljfj@gmail.com#//#392334344#//#User20#//#1234#//#0
-Fredi#//#Messi#//#Fredi33@gmail.com#//#+49 993 993#//#User30#//#12345#//#209
+Aldi#//#Brother#//#Aldi88@gmail.com#//#+49 882 883#//#User1#//#;<=>#//#98
+Lolo#//#Diab#//#Lolo383@gmail.com#//#+94 994 38#//#User2#//#CBA@#//#159
+Admin#//#Lolo#//#Admin88@gmail.com#//#+92 883 888#//#Admin#//#;<=>?#//#-1

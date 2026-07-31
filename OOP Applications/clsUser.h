@@ -1,6 +1,7 @@
 #pragma once
 #include "clsPerson.h";
 #include "clsString.h";
+#include "clsUtil.h";
 
 #include <vector>
 #include <fstream>
@@ -24,18 +25,23 @@ private:
 
 		vector <string> vUsers = clsString::Split(Line, Seprator);
 
-		return clsUser(enMode::UpdateMode, vUsers[0], vUsers[1], vUsers[2], vUsers[3], vUsers[4], vUsers[5], stoi(vUsers[6]));
+		string DecryptedPassword = clsUtil::DecryptText(vUsers[5], 10);
+
+
+		return clsUser(enMode::UpdateMode, vUsers[0], vUsers[1], vUsers[2], vUsers[3], vUsers[4], DecryptedPassword, stoi(vUsers[6]));
 	}
 
 	static string _ConvertUserObjectToLine(clsUser ClientObj, string Seperator = "#//#") {
 		string Line = "";
+
+		string EncryptedPassword = clsUtil::EncryptText(ClientObj.Password, 10);
 
 		Line += ClientObj.FirstName + Seperator;
 		Line += ClientObj.LastName + Seperator;
 		Line += ClientObj.Email + Seperator;
 		Line += ClientObj.PhoneNumber + Seperator;
 		Line += ClientObj.Username + Seperator;
-		Line += ClientObj.Password + Seperator;
+		Line += EncryptedPassword + Seperator;
 		Line += to_string(ClientObj.Permissions);
 
 		return Line;
@@ -131,9 +137,11 @@ private:
 	string _PrapareLoginDataLine(string Seperator = "#//#") {
 		string Line = "";
 
+		string EncryptedPassword = clsUtil::EncryptText(Password, 10);
+
 		Line += clsDate::GetCurrentDateAndTime() + Seperator;
 		Line += Username + Seperator;
-		Line += Password + Seperator;
+		Line += EncryptedPassword + Seperator;
 		Line += to_string(Permissions);
 
 		return Line;
@@ -146,9 +154,11 @@ private:
 
 		vector <string> vData = clsString::Split(Line, Seperator);
 
+		string DecryptedPassword = clsUtil::DecryptText(vData[2], 10);
+
 		LoginData.DateAndTime = vData[0];
 		LoginData.Username = vData[1];
-		LoginData.Password = vData[2];
+		LoginData.Password = DecryptedPassword;
 		LoginData.Permissions = stoi(vData[3]);
 
 		return LoginData;
