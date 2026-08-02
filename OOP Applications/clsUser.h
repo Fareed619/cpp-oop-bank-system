@@ -238,7 +238,7 @@ public:
 
 	enum enPermissions {
 		pAll = -1, pShowAllClients = 1, pAddNewClient = 2, pDeleteClient = 4, pUpdateClient = 8, pFindClient = 16,
-		pTransactions = 32, pManageUsers = 64, pRegisterLogin = 128
+		pTransactions = 32, pManageUsers = 64, pCurrencyExchange = 128, pRegisterLogin = 256
 	};
 
 	bool CheckPermissions(enPermissions Permission) {

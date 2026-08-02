@@ -64,6 +64,10 @@ class clsAddNewUser : protected clsScreen {
 		cin >> Choice;
 		if (tolower(Choice) == 'y') Permissions += clsUser::enPermissions::pManageUsers;
 
+		cout << "\nShow Currency Exchange [Y/N] ? ";
+		cin >> Choice;
+		if (tolower(Choice) == 'y') Permissions += clsUser::enPermissions::pCurrencyExchange;
+
 		cout << "\nShow Login Register [Y/N] ? ";
 		cin >> Choice;
 		if (tolower(Choice) == 'y') Permissions += clsUser::enPermissions::pRegisterLogin;

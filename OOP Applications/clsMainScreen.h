@@ -9,6 +9,7 @@
 #include "clsTransactionsScreen.h";
 #include "clsManageUsersScreen.h";
 #include "clsRegisterLoginScreen.h";
+#include "clsCurrencyExchangeMenuScreen.h";
 #include "Global.h";
 #include "clsUser.h";
 
@@ -16,7 +17,7 @@ class clsMainScreen : protected clsScreen {
 
 private:
 
-	enum enMainMenuOptions { eListClients = 1, eAddNewClient = 2, eDeleteClient = 3, eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6, eManageUsers = 7, eRegisterLogin = 8, eExit = 9};
+	enum enMainMenuOptions { eListClients = 1, eAddNewClient = 2, eDeleteClient = 3, eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6, eManageUsers = 7,eCurrencyExchange = 8, eRegisterLogin = 9, eExit = 10};
 
 	static void _GoBackToMainMenu() {
 		cout << "Please Press any key to go back to the main screen" << endl;
@@ -72,6 +73,10 @@ private:
 
     static void _ShowRegisterLoginScreen() {
         clsRegisterLoginScreen::ShowRegisterLoginScreen();
+    }
+
+    static void _ShowCurrencyExchangeMenuScreen() {
+        clsCurrencyExchangeMenuScreen::ShowCurrencyExchangeMenuScreen();
     }
 
     static void _Logout() {
@@ -131,10 +136,15 @@ private:
             _GoBackToMainMenu();
             break;
 
+        case enMainMenuOptions::eCurrencyExchange:
+            system("cls");
+            _ShowCurrencyExchangeMenuScreen();
+            _GoBackToMainMenu();
+            break;
+
         case enMainMenuOptions::eExit:
             system("cls");
             _Logout();
-            //Login();
             break;
         }
 
@@ -142,8 +152,8 @@ private:
 
 	static short _ReadMainMenuOption() {
 		short Option = 1;
-		cout << "\t\t\t Please choose a number between [1] to [9] : " << endl;
-		Option = clsInputValidate::ReadShortNumberBetween(1, 9, "\t\t\t Please Enter a number between 1 to 9");
+		cout << "\t\t\t Please choose a number between [1] to [10] : ";
+		Option = clsInputValidate::ReadShortNumberBetween(1, 10, "\t\t\t Please Enter a number between 1 to 10");
 		return Option;
 	}
 
@@ -164,8 +174,9 @@ public:
 		cout << "\t\t\t   [5] Find Client.                 \n";
 		cout << "\t\t\t   [6] Transactions.                 \n";
 		cout << "\t\t\t   [7] Manage Users.                 \n";
-		cout << "\t\t\t   [8] Show Register Login.                 \n";
-		cout << "\t\t\t   [9] Logout.                 \n";
+		cout << "\t\t\t   [8] Currency Exchage.                \n";
+		cout << "\t\t\t   [9] Show Register Login.                 \n";
+		cout << "\t\t\t   [10] Logout.                 \n";
 		cout << "\t\t\t ==================================================\n";
 
 		_PerformMainMenuOption((enMainMenuOptions)_ReadMainMenuOption());
